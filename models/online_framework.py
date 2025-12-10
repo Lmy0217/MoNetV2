@@ -19,7 +19,7 @@ class Online_Framework(models.BaseModel):
     def train(self, epoch_info, sample_dict):
         return {}
 
-    def get_center(self, dtype, device, img_shape=(260, 248), win_shape=(32, 30)):
+    def get_center(self, dtype, device, img_shape=(260, 248), win_shape=(32, 32)):
         img_shape = torch.tensor(img_shape, dtype=dtype, device=device)
         win_shape = torch.tensor(win_shape, dtype=dtype, device=device)
 
@@ -50,7 +50,7 @@ class Online_Framework(models.BaseModel):
         series_new = utils.functional.pose_to_series(series[0:1], pose_new.unsqueeze(0), angle_type='quaternion', start_with_zero_plane=False).squeeze(0)
         return series_new
 
-    def dist_win(self, series, interp=0, img_shape=(260, 248), win_shape=(32, 30)):
+    def dist_win(self, series, interp=0, img_shape=(260, 248), win_shape=(32, 32)):
         old_dtype = series.dtype
         series = series.type(torch.float64)
 

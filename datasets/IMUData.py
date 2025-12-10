@@ -94,7 +94,7 @@ class IMUData(datasets.BaseDataset):
             idx_obj, idx_data = self.source_idx[idx_source]
             frame = source_data[idx_obj][idx_data - 1]['frame']
             for idx_win in win_list:
-                similarity[idx_source][idx_win] = utils.interpolation.sim(frame, win=idx_win, win_shape=(32, 30))
+                similarity[idx_source][idx_win] = utils.interpolation.sim(frame, win=idx_win, win_shape=(32, 32))
 
         return {'source': source_data, 'similarity': similarity}, len(self.source_idx)
 
