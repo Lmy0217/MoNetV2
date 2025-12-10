@@ -19,7 +19,7 @@ class Online_Framework(models.BaseModel):
     def train(self, epoch_info, sample_dict):
         return {}
 
-    def get_center(self, dtype, device, img_shape=(260, 248), win_shape=(32, 32)):
+    def get_center(self, img_shape, win_shape, dtype, device):
         img_shape = torch.tensor(img_shape, dtype=dtype, device=device)
         win_shape = torch.tensor(win_shape, dtype=dtype, device=device)
 
@@ -50,7 +50,7 @@ class Online_Framework(models.BaseModel):
         series_new = utils.functional.pose_to_series(series[0:1], pose_new.unsqueeze(0), angle_type='quaternion', start_with_zero_plane=False).squeeze(0)
         return series_new
 
-    def dist_win(self, series, interp=0, img_shape=(260, 248), win_shape=(32, 32)):
+    def dist_win(self, series, img_shape, win_shape, interp=0):
         old_dtype = series.dtype
         series = series.type(torch.float64)
 
@@ -164,7 +164,7 @@ class Online_Framework(models.BaseModel):
                     loss_dict[f'SVC_angle_{idx_pair + 1}_{idx_split + 1}'] = F.l1_loss(fake_pair_angle, fake_split_angle)
 
             fs = utils.functional.dof_to_series(real_series[0:1, :, :], pairs[idx_pair]).squeeze(0)
-            fdist = self.dist_win(fs)
+            fdist = self.dist_win(fs, img_shape=(self.data_cfg.source.height, self.data_cfg.source.width), win_shape=(self.cfg.PMC_win[0], self.cfg.PMC_win[1]))
             fdist = (fdist - torch.mean(fdist)) / torch.std(fdist)
             loss_dict[f'PMC_{idx_pair}'] = F.l1_loss(fdist.unsqueeze(0), sim[idx_pair])
 
