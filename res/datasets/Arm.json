@@ -1,0 +1,19 @@
+{
+  "name": "IMUData",
+  "paths": {
+    "source": "../../datasets/IMUData"
+  },
+  "data_mode": "Arm",
+  "train_test_range": [375, 104, 104],
+  "series_per_data": [20, 10, 10],
+  "frame_rate": [1, 11],
+  "series_length": [120, 240],
+  "source": {
+    "width": 248,
+    "height": 260,
+    "channel": 2
+  },
+  "target": {
+    "elements": 15
+  }
+}
